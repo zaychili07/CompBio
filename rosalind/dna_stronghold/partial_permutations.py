@@ -3,7 +3,7 @@
 # Example: 21 7 -> 21*20*19*18*17*16*15, mod 1,000,000 = 51200
 # Only the COUNT is needed, not the list (so no itertools like in PERM)
 
-with open ("C:/Users/zaych/downloads/rosalind_pper (3).txt") as f: #reads file and split the numbers
+with open ("rosalind_pper.txt") as f: #reads file and split the numbers
     pperm = f.read().split()
 
 t_1 = int(pperm[0]) #turns the string into an int  (n)
