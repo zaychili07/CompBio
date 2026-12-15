@@ -54,6 +54,20 @@ Every answer is checked against a fresh dataset.
 - **Rename everywhere:** renaming a variable in one spot but not another gave me a `KeyError`.
   Now I use the editor's Rename Symbol (F2).
 
+## My debugging checklist
+
+The slips I make most often. When something breaks, I check these first:
+
+| Slip | Quick check |
+|---|---|
+| `total = ...` instead of `total = total + ...` | Is it a running total? Then `total` goes on both sides. |
+| `{}` or `""` when I meant a list | Collecting many things? Use `[]`. (`[]` list, `{}` dictionary, `""` string) |
+| Naming a variable `range` | Never use a Python built-in as a variable name. |
+| `else` or `.append` at the wrong indent | Does it line up exactly with what it belongs to? (4 spaces per level) |
+| Using a leftover variable (`seq`, `i`, `n`) | Is this the variable from *this* loop? |
+| Off-by-one in `range` or positions | `range` stops one before the end; Python counts from 0, Rosalind from 1. |
+| Wrong output format | Exact order (A, C, G, T), spaces via `print(*list)`, and paste *all* of the output. |
+
 ## Running the code
 
 Each script reads the Rosalind dataset from the same folder:
