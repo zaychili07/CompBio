@@ -17,18 +17,17 @@ with open("rna_codon_table.txt") as f:
 
 
 # --- Step 3: COUNT how many codons each letter has (the counting pattern) ---
-# NOTE: the names are swapped here. amino actually holds the codon (parts[i])
-# and codon actually holds the letter (parts[i + 1]). It works, but rename
-# them (codon / letter) so future-you isn't confused.
+# Key the dictionary by the LETTER (amino), because Step 4 looks up letters.
+# Keying by codon caused KeyError: 'M' (lesson: when you rename, change every use - F2 in VS Code)
 table = {}
 for i in range(0, len(parts), 2):   # step 2: i lands on every codon
-        codon = parts[i]            # really the codon, e.g. 'GCU'
-        amino = parts[i + 1]        # really the letter, e.g. 'A'
+        codon = parts[i]            # the codon, e.g. 'GCU'
+        amino = parts[i + 1]        # the letter, e.g. 'A'
         # The counting pattern (memorize this one):
         #   dict[key] = dict.get(key, 0) + 1
         # .get(key, 0) gives the current count, or 0 if the key isn't there yet,
         # so the first time a letter shows up it doesn't crash.
-        table[codon] = table.get(codon, 0) + 1
+        table[amino] = table.get(amino, 0) + 1
 
 
 # --- Step 4: multiply the counts for every letter in the protein ---

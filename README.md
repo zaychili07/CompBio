@@ -1,23 +1,57 @@
-# CompBio study folder
+# Computational Biology: Learning Log
 
-| Course | Folder | Where | Cost |
+I'm an undergraduate in **applied mathematics and data science** teaching myself computational biology.
+I learned Java first and R second, and I'm using bioinformatics problems to get fluent in **Python**.
+This repo holds my solutions, each written and commented by me as I worked through it.
+
+## Rosalind
+
+[Rosalind](https://rosalind.info) is a set of bioinformatics problems built from real molecular-biology tasks.
+Every answer is checked against a fresh dataset.
+
+### Bioinformatics Stronghold
+
+| Problem | File | What it does | Key ideas |
 |---|---|---|---|
-| Rosalind (algorithms on DNA/RNA/proteins) | `rosalind/` | https://rosalind.info | free |
-| HarvardX Data Analysis for Life Sciences (stats + R for genomics) | `harvardx/` | edX / Harvard Online — choose **Audit** | free to audit |
-| DeepChem (deep learning on molecules) | `deepchem/` | Google Colab | free |
-| MIT 6.874 Deep Learning in the Life Sciences | `mit6874/` | YouTube + https://mit6874.github.io | free |
+| Counting DNA Nucleotides | [`DNA_nucleotides.py`](rosalind/dna_stronghold/DNA_nucleotides.py) | Counts A, C, G, T in a DNA string | dictionaries as counters |
+| Transcribing DNA into RNA | [`transcribing_dna.py`](rosalind/dna_stronghold/transcribing_dna.py) | Converts DNA to RNA (T → U) | building strings in a loop |
+| Complementing a Strand of DNA | [`dna_complements.py`](rosalind/dna_stronghold/dna_complements.py) | Reverse complement of a DNA strand | slicing with a step (`[::-1]`), lookup tables |
+| Rabbits and Recurrence Relations | [`wascally_wabbits.py`](rosalind/dna_stronghold/wascally_wabbits.py) | Population growth with k offspring per pair | recurrence F(n) = F(n−1) + k·F(n−2), solved with a loop instead of recursion |
+| Mortal Fibonacci Rabbits | [`mortal_fib_rabbits.py`](rosalind/dna_stronghold/mortal_fib_rabbits.py) | Population growth when rabbits die after m months | age-structured population model kept in a list |
+| Computing GC Content | [`computing_GC.py`](rosalind/dna_stronghold/computing_GC.py) | Finds the FASTA record with the highest GC % | parsing FASTA files, tracking a running maximum |
 
-## Setup (already done)
-- Python: `.venv` (Python 3.14, numpy, pandas, matplotlib, biopython, jupyter)
-  - activate in PowerShell: `.\.venv\Scripts\Activate.ps1`
-  - notebooks: `.\.venv\Scripts\jupyter.exe notebook`
-- R 4.6.2 at `C:\Program Files\R\R-4.6.2` (not on PATH). Packages dplyr, rafalib, downloader in `harvardx/Rlib`,
-  picked up automatically when R starts in `harvardx/` (via `.Rprofile`).
-  - test: `cd harvardx; & "C:\Program Files\R\R-4.6.2\bin\Rscript.exe" check_setup.R`
-  - nicer editor: install RStudio (optional) or the R extension for VS Code.
+### Python Village (warm-up)
 
-## Plan
-- Rosalind + HarvardX side by side (code + statistics).
-- DeepChem on Colab now, locally once the GPU machine is up → TasteBench.
-- One MIT lecture a week, logged in `mit6874/lecture_log.md`.
-- Rosalind: solve before looking at anyone's solution.
+| Problem | File | Key ideas |
+|---|---|---|
+| Variables and Some Arithmetic | [`ex1.py`](rosalind/python_villiage/ex1.py) | `**` for powers (not `^`, which is XOR in Python) |
+| Strings and Lists | [`strings.py`](rosalind/python_villiage/strings.py) | slicing, zero-based and end-exclusive indexing |
+| Conditions and Loops | [`conditions_and_logic.py`](rosalind/python_villiage/conditions_and_logic.py) | `range`, `%`, running totals |
+| Working with Files | [`every_other_word.py`](rosalind/python_villiage/every_other_word.py) | reading files, step slicing `[1::2]` |
+| Dictionaries | [`dictionaries.py`](rosalind/python_villiage/dictionaries.py) | counting words with a dictionary |
+
+## What I've learned so far
+
+- **Break the problem into steps before coding.** When a solution goes wrong, it's usually because one step was still too big.
+  Now I write the steps as numbered comments first, then fill in the code.
+- **Coming from Java and R:** Python uses indentation instead of braces, `^` is not exponentiation,
+  ranges and slices stop one before the end, and a dictionary is Python's `HashMap`.
+- **The math matters:** the rabbit problems are linear recurrences. For k = 2, the closed form
+  F(n) = (2ⁿ − (−1)ⁿ)/3 checks the loop's answer exactly.
+
+## Running the code
+
+Each script reads the Rosalind dataset from the same folder:
+
+```bash
+cd rosalind/dna_stronghold
+python DNA_nucleotides.py      # expects rosalind_dna.txt next to it
+```
+
+Datasets aren't included (they're generated per user by Rosalind).
+
+## Up next
+
+- More Bioinformatics Stronghold problems (point mutations, translation, motif finding)
+- HarvardX *Data Analysis for the Life Sciences* (statistics for genomics, in R)
+- DeepChem tutorials: deep learning on molecules
