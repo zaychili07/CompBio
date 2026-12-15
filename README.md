@@ -19,6 +19,14 @@ Every answer is checked against a fresh dataset.
 | Rabbits and Recurrence Relations | [`wascally_wabbits.py`](rosalind/dna_stronghold/wascally_wabbits.py) | Population growth with k offspring per pair | recurrence F(n) = F(n−1) + k·F(n−2), solved with a loop instead of recursion |
 | Mortal Fibonacci Rabbits | [`mortal_fib_rabbits.py`](rosalind/dna_stronghold/mortal_fib_rabbits.py) | Population growth when rabbits die after m months | age-structured population model kept in a list |
 | Computing GC Content | [`computing_GC.py`](rosalind/dna_stronghold/computing_GC.py) | Finds the FASTA record with the highest GC % | parsing FASTA files, tracking a running maximum |
+| Counting Point Mutations | [`counting_point_mutations.py`](rosalind/dna_stronghold/counting_point_mutations.py) | Hamming distance between two DNA strings | `zip` to walk two strings side by side |
+| Mendel's First Law | [`mendelian_inheritance.py`](rosalind/dna_stronghold/mendelian_inheritance.py) | Probability that offspring show the dominant trait | probability without replacement, worked on paper first |
+| Translating RNA into Protein | [`rna_to_protien.py`](rosalind/dna_stronghold/rna_to_protien.py) | Translates RNA codon by codon until a stop codon | sliding window `s[i:i+3]`, dictionary lookup, `break` |
+| Inferring mRNA from Protein | [`inferring_rna_from_protein.py`](rosalind/dna_stronghold/inferring_rna_from_protein.py) | Counts the RNA strings that could encode a protein | counting with `dict.get(k, 0) + 1`, running product mod 1,000,000 |
+| Enumerating Gene Orders | [`ennumerating_gene_orders.py`](rosalind/dna_stronghold/ennumerating_gene_orders.py) | Lists every permutation of 1..n | `itertools.permutations`, `print(*p)` |
+| Partial Permutations | [`partial_permutations.py`](rosalind/dna_stronghold/partial_permutations.py) | Counts ordered picks of k from n | counting down with `range(n, n-k, -1)`, modular arithmetic |
+| Enumerating k-mers Lexicographically | [`enumerating_kmers.py`](rosalind/dna_stronghold/enumerating_kmers.py) | Every length-n string from an ordered alphabet | `itertools.product(repeat=n)`, `"".join` |
+| Ordering Strings of Varying Length | [`organizing_strings_of_different_length.py`](rosalind/dna_stronghold/organizing_strings_of_different_length.py) | Every string up to length n in alphabet order | nested loops, `.append`, `sorted(key=...)` |
 
 ### Python Village (warm-up)
 
@@ -38,6 +46,10 @@ Every answer is checked against a fresh dataset.
   ranges and slices stop one before the end, and a dictionary is Python's `HashMap`.
 - **The math matters:** the rabbit problems are linear recurrences. For k = 2, the closed form
   F(n) = (2ⁿ − (−1)ⁿ)/3 checks the loop's answer exactly.
+- **Count, don't list:** MRNA and PPER only need *how many*, not the strings themselves, so a running product
+  with `% 1_000_000` replaces generating millions of possibilities.
+- **Rename everywhere:** renaming a variable in one spot but not another gave me a `KeyError`.
+  Now I use the editor's Rename Symbol (F2).
 
 ## Running the code
 
@@ -52,6 +64,6 @@ Datasets aren't included (they're generated per user by Rosalind).
 
 ## Up next
 
-- More Bioinformatics Stronghold problems (point mutations, translation, motif finding)
+- More Bioinformatics Stronghold problems (motif finding, consensus profiles, open reading frames)
 - HarvardX *Data Analysis for the Life Sciences* (statistics for genomics, in R)
 - DeepChem tutorials: deep learning on molecules
