@@ -20,6 +20,7 @@ Every answer is checked against a fresh dataset.
 | Mortal Fibonacci Rabbits | [`mortal_fib_rabbits.py`](rosalind/dna_stronghold/mortal_fib_rabbits.py) | Population growth when rabbits die after m months | age-structured population model kept in a list |
 | Computing GC Content | [`computing_GC.py`](rosalind/dna_stronghold/computing_GC.py) | Finds the FASTA record with the highest GC % | parsing FASTA files, tracking a running maximum |
 | Finding a Motif in DNA | [`finding_motif_in_dna.py`](rosalind/dna_stronghold/finding_motif_in_dna.py) | Every position where a motif occurs, overlaps included | sliding window, `range` stop at `len(s) - len(t) + 1`, 0- vs 1-based positions |
+| Consensus and Profile | [`consensus_and_profile.py`](rosalind/dna_stronghold/consensus_and_profile.py) | Profile matrix and consensus string for aligned DNA | FASTA parsing, dictionary of lists `count[letter][i]`, nested loops, running maximum |
 | Counting Point Mutations | [`counting_point_mutations.py`](rosalind/dna_stronghold/counting_point_mutations.py) | Hamming distance between two DNA strings | `zip` to walk two strings side by side |
 | Mendel's First Law | [`mendelian_inheritance.py`](rosalind/dna_stronghold/mendelian_inheritance.py) | Probability that offspring show the dominant trait | probability without replacement, worked on paper first |
 | Translating RNA into Protein | [`rna_to_protien.py`](rosalind/dna_stronghold/rna_to_protien.py) | Translates RNA codon by codon until a stop codon | sliding window `s[i:i+3]`, dictionary lookup, `break` |
@@ -65,6 +66,6 @@ Datasets aren't included (they're generated per user by Rosalind).
 
 ## Up next
 
-- More Bioinformatics Stronghold problems (consensus profiles, open reading frames, shared motifs)
+- More Bioinformatics Stronghold problems (open reading frames, shared motifs, overlap graphs)
 - HarvardX *Data Analysis for the Life Sciences* (statistics for genomics, in R)
 - DeepChem tutorials: deep learning on molecules
