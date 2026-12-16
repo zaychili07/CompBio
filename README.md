@@ -24,6 +24,7 @@ Every answer is checked against a fresh dataset.
 | Introduction to Random Strings | [`intro_to_random_strings.py`](rosalind/dna_stronghold/intro_to_random_strings.py) | Log10 probability that a random string with a given GC-content matches the DNA | `float`, `math.log10`, logs turn a product into a sum, nested loops |
 | Speeding Up Motif Finding | [`speeding_up_motifs.py`](rosalind/dna_stronghold/speeding_up_motifs.py) | Failure array of the Knuth–Morris–Pratt algorithm | reusing saved answers instead of restarting, `while` fallback, writing output to a file. **Worked through with help; on my list to re-derive from memory** |
 | Overlap Graphs | [`overlap_graphs.py`](rosalind/dna_stronghold/overlap_graphs.py) | Connect strings whose last 3 letters match another's first 3 | FASTA into a dictionary (name -> dna), nested loops over every pair, `[-k:]` vs `[:k]`, keys vs values |
+| Genome Assembly as Shortest Superstring | [`shortest_superstring.py`](rosalind/dna_stronghold/shortest_superstring.py) | Glue overlapping DNA pieces back into one string | solved the sample on paper first, `pop(0)`, `while list:`, gluing on both the right and the left, `piece[L:]` vs `piece[:-L]`, `break` to restart the search |
 | Counting Point Mutations | [`counting_point_mutations.py`](rosalind/dna_stronghold/counting_point_mutations.py) | Hamming distance between two DNA strings | `zip` to walk two strings side by side |
 | Mendel's First Law | [`mendelian_inheritance.py`](rosalind/dna_stronghold/mendelian_inheritance.py) | Probability that offspring show the dominant trait | probability without replacement, worked on paper first |
 | Translating RNA into Protein | [`rna_to_protien.py`](rosalind/dna_stronghold/rna_to_protien.py) | Translates RNA codon by codon until a stop codon | sliding window `s[i:i+3]`, dictionary lookup, `break` |
@@ -69,6 +70,7 @@ The slips I make most often. When something breaks, I check these first:
 | Using a leftover variable (`seq`, `i`, `n`) | Is this the variable from *this* loop? |
 | Off-by-one in `range` or positions | `range` stops one before the end; Python counts from 0, Rosalind from 1. |
 | Mixing up dictionary keys and values | Keys are the names (`a`), values are the data (`seqs[a]`). Which one am I comparing? |
+| Code in the wrong block (inside vs outside a loop) | Should this run every pass, or once at the end? Line it up with that. |
 | Wrong output format | Exact order (A, C, G, T), spaces via `print(*list)`, and paste *all* of the output. |
 
 ## Running the code
