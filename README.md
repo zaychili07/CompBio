@@ -73,6 +73,54 @@ The slips I make most often. When something breaks, I check these first:
 | Code in the wrong block (inside vs outside a loop) | Should this run every pass, or once at the end? Line it up with that. |
 | Wrong output format | Exact order (A, C, G, T), spaces via `print(*list)`, and paste *all* of the output. |
 
+## Patterns I know by heart
+
+Beginnings and building blocks that keep coming back. When a step of my plan sounds like one of these, I already know the code.
+
+**Read a FASTA file** (CONS, KMP, GRPH, LONG)
+```python
+with open("rosalind_xxx.txt") as f:
+    s = f.read().split(">")[1:]          # one piece per record, skip the empty first piece
+
+for record in s:
+    lines = record.strip().split("\n")   # that record's lines
+    name = lines[0]                      # first line = the name
+    dna = "".join(lines[1:])             # the DNA, glued into one string
+```
+
+**Running total** (PPER, PROB, MRNA)
+```python
+total = 1                      # or 0 for a sum
+for x in things:
+    total = total * x          # total on BOTH sides
+```
+
+**Count down with `range`** (PPER, LONG)
+```python
+for i in range(10, 5, -1):     # 10, 9, 8, 7, 6 (stop is never reached)
+```
+
+**Every pair, a loop inside a loop** (GRPH, LONG)
+```python
+for a in seqs:
+    for b in seqs:
+        if a != b and ...:     # skip pairing something with itself
+```
+
+**Ends and starts of a string** (GRPH, LONG)
+```python
+dna[-k:]    # last k letters
+dna[:k]     # first k letters
+dna[k:]     # everything after the first k
+dna[:-k]    # everything except the last k
+```
+
+**Print a list without brackets** (SUBS, PROB, KMP)
+```python
+print(*results)                  # 1 2 3, not [1, 2, 3]
+print(*results, file=out)        # same, but into a file
+```
+
 ## Running the code
 
 Each script reads the Rosalind dataset from the same folder:
