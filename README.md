@@ -26,6 +26,7 @@ Every answer is checked against a fresh dataset.
 | Overlap Graphs | [`overlap_graphs.py`](rosalind/dna_stronghold/overlap_graphs.py) | Connect strings whose last 3 letters match another's first 3 | FASTA into a dictionary (name -> dna), nested loops over every pair, `[-k:]` vs `[:k]`, keys vs values |
 | Genome Assembly as Shortest Superstring | [`shortest_superstring.py`](rosalind/dna_stronghold/shortest_superstring.py) | Glue overlapping DNA pieces back into one string | solved the sample on paper first, `pop(0)`, `while list:`, gluing on both the right and the left, `piece[L:]` vs `piece[:-L]`, `break` to restart the search |
 | Calculating Expected Offspring | [`expected_offspring.py`](rosalind/dna_stronghold/expected_offspring.py) | Expected number of dominant-trait children from 6 couple types | expected value = count × children × probability, `int()` on a list (`[int(x) for x in s]`), lining up two lists with `[i]` |
+| Finding a Shared Motif | [`finding_shared_motif.py`](rosalind/dna_stronghold/finding_shared_motif.py) | Longest piece of DNA shared by every string | pieces from the shortest string, longest first; `min(..., key=len)`, `all(...)`, a flag to `break` out of two loops |
 | Counting Point Mutations | [`counting_point_mutations.py`](rosalind/dna_stronghold/counting_point_mutations.py) | Hamming distance between two DNA strings | `zip` to walk two strings side by side |
 | Mendel's First Law | [`mendelian_inheritance.py`](rosalind/dna_stronghold/mendelian_inheritance.py) | Probability that offspring show the dominant trait | probability without replacement, worked on paper first |
 | Translating RNA into Protein | [`rna_to_protien.py`](rosalind/dna_stronghold/rna_to_protien.py) | Translates RNA codon by codon until a stop codon | sliding window `s[i:i+3]`, dictionary lookup, `break` |
@@ -135,6 +136,6 @@ Datasets aren't included (they're generated per user by Rosalind).
 
 ## Up next
 
-- More Bioinformatics Stronghold problems (open reading frames, shared motifs)
+- More Bioinformatics Stronghold problems (open reading frames)
 - HarvardX *Data Analysis for the Life Sciences* (statistics for genomics, in R)
 - DeepChem tutorials: deep learning on molecules
