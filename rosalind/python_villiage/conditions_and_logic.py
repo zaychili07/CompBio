@@ -17,8 +17,6 @@
 
 # exercis 4: 4352 8452 conditions and logic
 total = 0       # running total starts at 0, before the loop
-print(total)    # QUIRK: this prints 0 before the real answer. Only the LAST printed number
-                # is the answer to submit (this line was probably left over from testing).
 
 a = 4352
 b = 8452

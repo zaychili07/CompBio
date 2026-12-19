@@ -37,9 +37,9 @@ from itertools import *   # brings in every tool from itertools (we only need pr
 #     D N A
 #     3
 # ---------------------------------------------------------------------
-# NOTE: this path starts with "/" -> it looks at the ROOT of the drive (e.g. C:/rosalind_lexv.txt),
-# not the folder this script is in. If the file isn't found, that leading slash is why.
-with open ("/rosalind_lexv.txt") as f:
+# (This used to say "/rosalind_lexv.txt". A leading "/" means the ROOT of the drive, e.g. C:/,
+# not the folder this script is in - so keep paths without it.)
+with open ("rosalind_lexv.txt") as f:
     s = f.read().split("\n")   # split into lines: ["D N A", "3", ...]
 
 l = []               # will hold every word we build
@@ -60,10 +60,9 @@ for k in range (1, m + 1):              # k = 1, 2, ..., m  (the + 1 because ran
 # ---------------------------------------------------------------------
 # positions("DNA") -> [0, 1, 2]: where each letter sits in the alphabet list
 # n.index(letter) = position of letter in n (like list.indexOf in Java)
-# BUG IN THE CODE BELOW: there is a stray "3" right after the "]" on the return line.
-# That is a syntax error, so this file will NOT run until that "3" is deleted.
+# (Fixed: there used to be a stray "3" after the "]" below - a syntax error that stopped the file running.)
 def positions(word):
-    return [n.index(letter) for letter in word]3
+    return [n.index(letter) for letter in word]
 
 # key = positions -> sort the words by their position-lists instead of by the words themselves
 # (pass the function's NAME, no ( ) - sorted() calls it for you on each word)

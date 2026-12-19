@@ -36,15 +36,13 @@ from itertools import permutations   # import just the one tool we need
 # The file looks like:
 #     3
 # ---------------------------------------------------------------------
-# NOTE: hard-coded path to the Downloads folder (and a "(1)" duplicate-download name).
-# This only works on this one laptop - other scripts just use "rosalind_xxx.txt" next to the script.
-with open ("C:/Users/zaych/downloads/rosalind_perm (1).txt") as f:
+# Short path = the file sits next to this script (it used to point at Downloads).
+with open ("rosalind_perm.txt") as f:
    n = int(f.read())     # int() ignores the newline at the end, so no .strip() needed
 
 # This code will list the permutations of any given number n
 
 # n = int(s) # (old line, left from an earlier version) placed the number from the file in n
-per = range(n, n + 1) # NOT USED anywhere below - leftover; safe to ignore (it's just the single number n)
 
 
 # ---------------------------------------------------------------------

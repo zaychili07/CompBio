@@ -24,7 +24,7 @@
 #   (Shortcut for later: s.count("A") counts one letter directly, as in GC content.)
 #
 # This file solves it TWICE: the first version, then a second try with comments.
-# Both do the same thing and both print the answer.
+# Both do the same thing. Only the SECOND one prints, so the answer shows up once.
 # =====================================================================
 
 
@@ -43,7 +43,8 @@ for base in s:            # looping over a string gives one letter at a time
         count[base] = 1   # first time -> create the key with a count of 1
 
 # print several things -> spaces between them. The comma before ")" is harmless (ignored).
-print(count["A"],count["C"],count["G"],count["T"],)
+# (Turned off with # so the answer isn't printed twice - the second try prints it.)
+# print(count["A"],count["C"],count["G"],count["T"],)
 
 
 # ---------------------------------------------------------------------
