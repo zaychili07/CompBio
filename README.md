@@ -30,6 +30,7 @@ Every answer is checked against a fresh dataset.
 | Longest Increasing Subsequence | [`longest_increasing_subsequence.py`](rosalind/dna_stronghold/longest_increasing_subsequence.py) | Longest run going up and longest going down in a shuffled list | **dynamic programming** (a table where each answer reuses earlier ones), a `came_from` list to rebuild the answer, `max` + `.index`, `while` to follow arrows back, `.reverse()` |
 | Reversal Distance | [`reversal_distance.py`](rosalind/dna_stronghold/reversal_distance.py) | Fewest chunk-flips to turn one list into another | **breadth-first search** (layer by layer), searching from both ends to meet in the middle, my first function (`def`/`return`), sets and `&`, tuples, `[::-1]`, splitting on blank lines (`"\n\n"`) |
 | Sorting by Reversals | [`sorting_by_reversals.py`](rosalind/dna_stronghold/sorting_by_reversals.py) | Fewest flips to turn one list into another, and which flips | REAR's search plus **parent pointers**: a dictionary storing where each list came from (`seen[q] = (p, i, j)`), `None` for "no parent", `.keys() &`, walking the pointers back to rebuild the path. Did most of it on my own |
+| Independent Alleles | [`independent_alleles.py`](rosalind/dna_stronghold/independent_alleles.py) | Chance that at least N of 2^k descendants are AaBb | worked the genetics on paper (crossing with Aa is always 50% Aa, so P(AaBb) = 1/4 every generation); the **binomial formula** with `math.comb`, `**` for powers; chaining `[int(x) for x in f.read().split()]`. Code walked through with help |
 | Counting Point Mutations | [`counting_point_mutations.py`](rosalind/dna_stronghold/counting_point_mutations.py) | Hamming distance between two DNA strings | `zip` to walk two strings side by side |
 | Mendel's First Law | [`mendelian_inheritance.py`](rosalind/dna_stronghold/mendelian_inheritance.py) | Probability that offspring show the dominant trait | probability without replacement, worked on paper first |
 | Translating RNA into Protein | [`rna_to_protien.py`](rosalind/dna_stronghold/rna_to_protien.py) | Translates RNA codon by codon until a stop codon | sliding window `s[i:i+3]`, dictionary lookup, `break` |
@@ -120,6 +121,11 @@ dna[k:]     # everything after the first k
 dna[:-k]    # everything except the last k
 ```
 
+**Read numbers from a one-line file, chained** (LIA)
+```python
+k, N = [int(x) for x in f.read().split()]   # "5 7" -> [5, 7] -> k=5, N=7  (read inside out)
+```
+
 **Print a list without brackets** (SUBS, PROB, KMP)
 ```python
 print(*results)                  # 1 2 3, not [1, 2, 3]
@@ -139,6 +145,6 @@ Datasets aren't included (they're generated per user by Rosalind).
 
 ## Up next
 
-- More Bioinformatics Stronghold problems (open reading frames)
+- More Bioinformatics Stronghold problems (open reading frames and onward)
 - HarvardX *Data Analysis for the Life Sciences* (statistics for genomics, in R)
 - DeepChem tutorials: deep learning on molecules
