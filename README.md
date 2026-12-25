@@ -31,6 +31,7 @@ Every answer is checked against a fresh dataset.
 | Reversal Distance | [`reversal_distance.py`](rosalind/dna_stronghold/reversal_distance.py) | Fewest chunk-flips to turn one list into another | **breadth-first search** (layer by layer), searching from both ends to meet in the middle, my first function (`def`/`return`), sets and `&`, tuples, `[::-1]`, splitting on blank lines (`"\n\n"`) |
 | Sorting by Reversals | [`sorting_by_reversals.py`](rosalind/dna_stronghold/sorting_by_reversals.py) | Fewest flips to turn one list into another, and which flips | REAR's search plus **parent pointers**: a dictionary storing where each list came from (`seen[q] = (p, i, j)`), `None` for "no parent", `.keys() &`, walking the pointers back to rebuild the path. Did most of it on my own |
 | Independent Alleles | [`independent_alleles.py`](rosalind/dna_stronghold/independent_alleles.py) | Chance that at least N of 2^k descendants are AaBb | worked the genetics on paper (crossing with Aa is always 50% Aa, so P(AaBb) = 1/4 every generation); the **binomial formula** with `math.comb`, `**` for powers; chaining `[int(x) for x in f.read().split()]`. Code walked through with help |
+| Finding a Protein Motif | [`finding_a_protien_motif.py`](rosalind/dna_stronghold/finding_a_protien_motif.py) | Downloads each protein from UniProt and finds every N-glycosylation motif `N{P}[ST]{P}` | read `[ ]` (one of these) and `{ }` (anything but) on paper first; SUBS's sliding window with 4 per-letter checks (`==`, `!=`, `in "ST"`, `and`); my first download from a real database with `urllib.request.urlopen(...).read().decode()`; `split("_")[0]`, `"".join` |
 | Counting Point Mutations | [`counting_point_mutations.py`](rosalind/dna_stronghold/counting_point_mutations.py) | Hamming distance between two DNA strings | `zip` to walk two strings side by side |
 | Mendel's First Law | [`mendelian_inheritance.py`](rosalind/dna_stronghold/mendelian_inheritance.py) | Probability that offspring show the dominant trait | probability without replacement, worked on paper first |
 | Translating RNA into Protein | [`rna_to_protien.py`](rosalind/dna_stronghold/rna_to_protien.py) | Translates RNA codon by codon until a stop codon | sliding window `s[i:i+3]`, dictionary lookup, `break` |
@@ -60,6 +61,8 @@ Every answer is checked against a fresh dataset.
   F(n) = (2ⁿ − (−1)ⁿ)/3 checks the loop's answer exactly.
 - **Count, don't list:** MRNA and PPER only need *how many*, not the strings themselves, so a running product
   with `% 1_000_000` replaces generating millions of possibilities.
+- **Read the notation before coding:** in MPRT I read `[ST]` as "S then T", but it's *one* letter that is S or T.
+  Working the sample on paper box by box showed exactly why my code found 2 but missed 3.
 - **Rename everywhere:** renaming a variable in one spot but not another gave me a `KeyError`.
   Now I use the editor's Rename Symbol (F2).
 
